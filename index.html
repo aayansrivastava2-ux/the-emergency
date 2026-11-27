@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE EMERGENCY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f3ecdc;
+    --panel: #f8f3e7;
+    --ink: #2a2622;
+    --muted: #7a7164;
+    --line: #d9cfba;
+    --blue: #00356b;
+    --side: 270px;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Source Serif 4", Georgia, serif;
+    line-height: 1.7;
+    display: flex;
+  }
+
+  /* ---------- Index (left) ---------- */
+  nav {
+    width: var(--side);
+    flex: none;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    overflow-y: auto;
+    border-right: 1px solid var(--line);
+    background: var(--panel);
+    padding: 28px 0;
+  }
+  nav .brand {
+    display: block;
+    margin: 0 24px 24px;
+    padding-bottom: 14px;
+    border-bottom: 3px solid var(--blue);
+    font-family: "Oswald", Impact, sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: 0.14em;
+    line-height: 1.1;
+    color: var(--blue);
+    text-decoration: none;
+  }
+  nav ul { list-style: none; margin: 0; padding: 0; }
+  nav li a {
+    display: block;
+    padding: 12px 24px;
+    border-left: 4px solid transparent;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+    text-decoration: none;
+    font-family: "Oswald", sans-serif;
+    font-weight: 600;
+    font-size: 1.15rem;
+    letter-spacing: 0.04em;
+  }
+  nav li:first-child a { border-top: 1px solid var(--line); }
+  nav li a:hover { background: var(--paper); }
+  nav li a:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+  nav li a.active {
+    border-left-color: var(--blue);
+    background: var(--paper);
+    color: var(--blue);
+  }
+
+  /* ---------- Main page (right) ---------- */
+  main {
+    flex: 1;
+    min-width: 0;
+    height: 100vh;
+    overflow-y: auto;
+    container-type: inline-size;
+  }
+  .page { display: none; }
+  .page.show { display: block; }
+
+  /* Home */
+  .home {
+    min-height: 100vh;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+  }
+  .home.show { display: flex; }
+  .home h1 {
+    margin: 0;
+    font-family: "Oswald", Impact, sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    padding-left: 0.14em; /* balances trailing letter-spacing */
+    line-height: 1.02;
+    color: var(--blue);
+    font-size: calc((100vw - var(--side)) * 0.14);
+    font-size: min(14.5cqw, 34vh);
+  }
+  .home .bar {
+    width: 86%;
+    height: 8px;
+    background: var(--blue);
+    margin: 3vh 0 2vh;
+  }
+  .home p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1.1rem;
+  }
+
+  /* Update */
+  .update {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 56px 32px 96px;
+  }
+  .update h2 {
+    margin: 0;
+    font-family: "Oswald", sans-serif;
+    font-weight: 700;
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    letter-spacing: 0.06em;
+    color: var(--blue);
+    line-height: 1.1;
+  }
+  .update time { display: block; margin-top: 6px; color: var(--muted); }
+  .update .rule { height: 4px; background: var(--blue); margin: 20px 0 28px; }
+  .update .file {
+    display: inline-block;
+    padding: 14px 26px;
+    font-size: 1.15rem;
+    background: var(--blue);
+    color: var(--paper);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .update .file:hover { background: var(--ink); }
+
+  /* Mobile: index becomes a bar across the top */
+  @media (max-width: 760px) {
+    body { flex-direction: column; }
+    nav {
+      width: 100%; height: auto; position: sticky; top: 0; z-index: 5;
+      padding: 10px 0 0; border-right: 0; border-bottom: 1px solid var(--line);
+    }
+    nav .brand { display: none; }
+    nav ul { display: flex; overflow-x: auto; }
+    nav li a, nav li:first-child a {
+      white-space: nowrap; border-left: 0; border-top: 0; border-bottom: 4px solid transparent; padding: 10px 16px;
+    }
+    nav li a.active { border-bottom-color: var(--blue); }
+    main { height: auto; overflow: visible; }
+    .home { min-height: calc(100vh - 60px); }
+    .home h1 { font-size: 17cqw; }
+  }
+</style>
+</head>
+<body>
+
+<nav aria-label="Index">
+  <a class="brand" href="#home">THE EMERGENCY</a>
+  <ul id="index"></ul>
+</nav>
+
+<main id="main">
+  <section class="page home show" id="home">
+    <h1>THE<br>EMERGENCY</h1>
+    <div class="bar"></div>
+    <p>Crisis updates for committee members</p>
+  </section>
+  <div id="updates"></div>
+</main>
+
+<script>
+  // ADD A NEW UPDATE: copy one block, paste it at the end of the list (after a comma), and edit it.
+  // "title": name shown in the index. "time": shown under the title.
+  // "file": path to the document you uploaded to the "docs" folder.
+  const updates = [
+    {
+      title: "Update 1",
+      time: "Day 1, 10:00 AM",
+      file: "docs/update-1.pdf"
+    },
+    {
+      title: "Update 2",
+      time: "Day 1, 2:00 PM",
+      file: "docs/update-2.pdf"
+    }
+  ];
+
+  const indexEl = document.getElementById("index");
+  const updatesEl = document.getElementById("updates");
+  const main = document.getElementById("main");
+
+  function addLink(label, id) {
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + id; a.textContent = label; a.dataset.id = id;
+    li.appendChild(a); indexEl.appendChild(li);
+  }
+
+  addLink("Home", "home");
+  updates.forEach((u, i) => {
+    const id = "update-" + (i + 1);
+    addLink(u.title, id);
+
+    const sec = document.createElement("article");
+    sec.className = "page update"; sec.id = id;
+    const h = document.createElement("h2"); h.textContent = u.title;
+    sec.appendChild(h);
+    if (u.time) { const t = document.createElement("time"); t.textContent = u.time; sec.appendChild(t); }
+    const rule = document.createElement("div"); rule.className = "rule"; sec.appendChild(rule);
+    if (u.file) {
+      const a = document.createElement("a");
+      a.className = "file"; a.href = u.file; a.target = "_blank"; a.rel = "noopener";
+      a.textContent = "Open original document";
+      sec.appendChild(a);
+    }
+    updatesEl.appendChild(sec);
+  });
+
+  function show() {
+    let id = location.hash.slice(1) || "home";
+    if (!document.getElementById(id)) id = "home";
+    document.querySelectorAll(".page").forEach(p => p.classList.toggle("show", p.id === id));
+    document.querySelectorAll("nav li a").forEach(a => a.classList.toggle("active", a.dataset.id === id));
+    main.scrollTop = 0; window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", show);
+  show();
+</script>
+</body>
+</html>
